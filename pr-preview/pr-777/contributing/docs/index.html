@@ -718,6 +718,8 @@
       
         
       
+        
+      
     
     
     
@@ -836,6 +838,34 @@
     
   
     The SPy REPL (ispy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../howto/jupyter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SPy in Jupyter notebooks
   
 
     
@@ -1504,6 +1534,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#pages-written-as-notebooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pages written as notebooks
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1551,6 +1592,17 @@
     <span class="md-ellipsis">
       
         Setup and workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pages-written-as-notebooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pages written as notebooks
       
     </span>
   </a>
@@ -1683,6 +1735,30 @@ but <code>uv</code> is preferred as it's the one tested in CI. Here are a couple
 </span></code></pre></div>
 <p>Finally, open a Pull Request on the <a href="https://github.com/spylang/spy">SPy GitHub page</a>.</p>
 <p>Once the pull request is open, a preview build of the documentation site with your changes will be generated automatically. Click on the generated link that appears in a comment on your PR, and give your documentation one final review to ensure everything still looks correct after it's been built in CI.</p>
+<h2 id="pages-written-as-notebooks">Pages written as notebooks<a class="headerlink" href="#pages-written-as-notebooks" title="Permanent link">&para;</a></h2>
+<p>Some pages, like <a href="../../howto/jupyter/">SPy in Jupyter notebooks</a>, are
+<a href="https://jupytext.readthedocs.io/en/latest/formats-markdown.html#myst-markdown">MyST Markdown notebooks</a>:
+plain <code>.md</code> files, versioned like any other page, whose code cells are executed
+when the docs are built. The page then shows the code and its real output, and
+a cell which raises an error makes the build fail.</p>
+<p>A page is a notebook when its front matter has a <code>jupytext</code> key and the
+<code>kernelspec</code> to run it with: copy the front matter of <code>howto/jupyter.md</code>. Cells
+are written as <code>{code-cell}</code> blocks:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>```{code-cell}
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>%%module
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>def square(x: i32) -&gt; i32:
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    return x * x
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>```
+</span></code></pre></div>
+<p>The markdown between the cells is ordinary page markdown, so admonitions, tabs
+and the other extensions work there. With the jupytext extension, JupyterLab
+can open the same file as a notebook.</p>
+<p>To build such pages locally, <code>libspy</code> must be built and the kernel registered
+in the docs environment (CI does the same):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>spy/libspy<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>make<span class="o">)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>uv<span class="w"> </span>run<span class="w"> </span>spy<span class="w"> </span>install-kernel<span class="w"> </span>--sys-prefix
+</span></code></pre></div>
+<p>The pages are rendered by <a href="https://github.com/spylang/spy/blob/main/docs/notebook_pages.py"><code>docs/notebook_pages.py</code></a>.</p>
 
 
 
