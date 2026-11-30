@@ -1756,7 +1756,7 @@ can open the same file as a notebook.</p>
 <p>To build such pages locally, <code>libspy</code> must be built and the kernel registered
 in the docs environment (CI does the same):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>spy/libspy<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>make<span class="o">)</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>uv<span class="w"> </span>run<span class="w"> </span>spy<span class="w"> </span>install-kernel<span class="w"> </span>--sys-prefix
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>uv<span class="w"> </span>run<span class="w"> </span>spy<span class="w"> </span>self<span class="w"> </span>install-kernel<span class="w"> </span>--sys-prefix
 </span></code></pre></div>
 <p>The pages are rendered by <a href="https://github.com/spylang/spy/blob/main/docs/notebook_pages.py"><code>docs/notebook_pages.py</code></a>.</p>
 
