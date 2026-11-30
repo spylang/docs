@@ -498,6 +498,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#install-the-jupyter-kernel-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the Jupyter kernel (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -798,6 +809,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -888,6 +903,62 @@
     
   
     Generic Functions and Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../howto/ispy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The SPy REPL (ispy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../howto/spdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging with spdb
   
 
     
@@ -1544,6 +1615,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#install-the-jupyter-kernel-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the Jupyter kernel (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1621,6 +1703,34 @@ SPy program is linked against.</p>
 <p>For the other installation methods (pip, Pixi) and the optional build
 dependencies, see the
 <a href="../contributing/#development-setup">development setup</a>.</p>
+<h2 id="install-the-jupyter-kernel-optional">Install the Jupyter kernel (optional)<a class="headerlink" href="#install-the-jupyter-kernel-optional" title="Permanent link">&para;</a></h2>
+<p>SPy ships a <a href="https://jupyter.org/">Jupyter</a> kernel, built on the same machinery
+as the <a href="../howto/ispy/">REPL</a>: notebooks get SPy cells, with <code>%%module</code> cells
+for declarations. The kernel needs the optional <code>jupyter</code> extra, which
+provides <code>ipykernel</code>. With an editable checkout:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>jupyter
+</span></code></pre></div>
+<p>Installing the <code>spylang</code> package already puts a kernelspec in
+<code>share/jupyter/kernels/spy</code> of the environment, whose <code>argv</code> starts with the
+bare name <code>python</code>: that is enough when Jupyter runs in the same environment
+as SPy. To register a kernelspec whose <code>argv</code> holds the absolute path of the
+Python which runs <code>spy</code>, so that any Jupyter finds the right environment, run:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">$ </span>spy<span class="w"> </span>install-kernel
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">Installed kernelspec `spy` in /home/me/.local/share/jupyter/kernels/spy</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="go">  argv[0] = /home/me/spy/.venv/bin/python</span>
+</span></code></pre></div>
+<p>The resulting <code>kernel.json</code> is:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">&quot;argv&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;/home/me/spy/.venv/bin/python&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;-m&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;spy.kernel&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;-f&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;{connection_file}&quot;</span><span class="p">],</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">&quot;display_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SPy&quot;</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">&quot;language&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;spy&quot;</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>By default <code>spy install-kernel</code> installs for the current user and replaces an
+existing kernelspec of the same name. The options choose another place or
+name (only one of <code>--sys-prefix</code>, <code>--prefix</code> and <code>--system</code> can be given).</p>
+<p>See <code>spy install-kernel --help</code> and the <a href="../reference/cli/">CLI reference</a> for
+the details.</p>
 
 
 
