@@ -1760,10 +1760,6 @@ are written as <code>{code-cell}</code> blocks:</p>
 <p>The markdown between the cells is ordinary page markdown, so admonitions, tabs
 and the other extensions work there. With the jupytext extension, JupyterLab
 can open the same file as a notebook.</p>
-<p>To build such pages locally, <code>libspy</code> must be built and the kernel registered
-in the docs environment (CI does the same):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>uv<span class="w"> </span>run<span class="w"> </span>spy<span class="w"> </span>self<span class="w"> </span>install-kernel<span class="w"> </span>--sys-prefix
-</span></code></pre></div>
 <p>The pages are rendered by <a href="https://github.com/spylang/spy/blob/main/docs/notebook_pages.py"><code>docs/notebook_pages.py</code></a>.</p>
 
 

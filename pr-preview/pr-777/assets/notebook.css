@@ -22,17 +22,6 @@
   font-style: normal;
 }
 
-.md-typeset .highlight.nb-output::before {
-  content: "Out";
-  display: block;
-  padding: 0.3em 0.8em 0;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--md-accent-fg-color);
-}
-
 /* the copy button is useless on outputs */
 .md-typeset .highlight.nb-output .md-code__nav {
   display: none;
