@@ -1672,6 +1672,12 @@ before being committed.</p>
 <p>The example pages under <code>examples/</code> are generated from the <code>.spy</code> files in the
 <code>examples/</code> directory at the root of the repository: edit those files, not the
 generated pages.</p>
+<p>Some texts and snippets are generated from the code at build time, to avoid
+copy/pasting them (the help strings of <code>ispy</code> and <code>spdb</code>, the default prelude of
+<code>ispy</code>...). They are written into <code>docs/generated/</code> by
+<a href="https://github.com/spylang/spy/blob/main/docs/gen_doc_snippets.py"><code>docs/gen_doc_snippets.py</code></a>
+and included in the pages with <code>--8&lt;-- "docs/generated/NAME"</code>. To add one, write
+a function returning its text and register it in <code>SNIPPETS</code> in that script.</p>
 <h2 id="setup-and-workflow">Setup and workflow<a class="headerlink" href="#setup-and-workflow" title="Permanent link">&para;</a></h2>
 <p>To set up your machine to build and contribute to SPy, see <a href="../">Contributing to SPy</a>.</p>
 <div class="admonition note">
