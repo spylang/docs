@@ -53,9 +53,9 @@ Output:
 SPy
 (2, 'SPy')
 20
-<spy `_dict::dict[str, i32]::_dict` object at <ADDR>>
+{'a': 20}
 Hello SPy
-<spy `_list::list[str]::_ListImpl` object at <ADDR>>
+['Hello', 'SPy']
 ```
 
 ### `1_high_level/exit_code.spy`
