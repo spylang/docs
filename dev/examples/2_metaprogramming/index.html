@@ -981,6 +981,8 @@
       
         
       
+        
+      
     
     
     
@@ -1155,6 +1157,34 @@
     
   
     Scoping rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/unroll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop unrolling
   
 
     
@@ -1967,10 +1997,12 @@ simpler output for the print calls with more than one argument.</p>
 <p><code>dump[Point]</code> is redshifted more or less to this:</p>
 <p>def _dump(obj: Point) -&gt; None:
     print("Point:")
-    fval0 = obj.x
-    print(f"    x = {fval0}")
-    fval1 = obj.y
-    print(f"    y = {fval1}")</p>
+    if True:  # unrolled #0
+        fval = obj.x
+        print(f"    x = {fval}")
+    if True:  # unrolled #1
+        fval = obj.y
+        print(f"    y = {fval}")</p>
 <p>The actual output of redshift is much less readable because the logic to build the
 f-string is inlined in the output.</p>
 <div class="language-python highlight"><span class="filename">examples/2_metaprogramming/unroll_example.spy <span style='float: right;'><a href='https://spylang.github.io/spy/#file=2_metaprogramming/unroll_example.spy' style='color: #F5A700;'>▶ Open in the playground</a></span></span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpSpec</span>
