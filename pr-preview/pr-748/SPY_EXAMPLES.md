@@ -53,9 +53,9 @@ Output:
 SPy
 (2, 'SPy')
 20
-<spy `_dict::dict[str, i32]::_dict` object at <ADDR>>
+{'a': 20}
 Hello SPy
-<spy `_list::list[str]::_ListImpl` object at <ADDR>>
+['Hello', 'SPy']
 ```
 
 ### `1_high_level/exit_code.spy`
@@ -105,8 +105,11 @@ def factorial(n: i32) -> i32:
     return res
 
 
-def main() -> None:
-    print(factorial(5))
+def main(argv: list[str]) -> None:
+    n = 5
+    if len(argv) > 1:
+        n = int(argv[1])
+    print(factorial(n))
     # this is needed to force gcc to compile the function, else it just precomputes the result
     # print(factorial(int(time.time())))
 ```
@@ -729,6 +732,78 @@ Output:
 3
 6
 hello world
+```
+
+### `2_metaprogramming/unroll_example.spy`
+
+```python
+"""
+Things to notice:
+  - `T.__fields__` lets use to programmatically know the fields of a struct
+
+  - inside `_dump`, `unroll(T.__fields__)` generates a COPY of the loop body,
+    specialized for every field. Inside the body, the `fname` is blue and fully known.
+
+`dump[Point]` is redshifted more or less to this:
+
+def _dump(obj: Point) -> None:
+    print("Point:")
+    if True:  # unrolled #0
+        fval = obj.x
+        print(f"    x = {fval}")
+    if True:  # unrolled #1
+        fval = obj.y
+        print(f"    y = {fval}")
+
+The actual output of redshift is much less readable because the logic to build the
+f-string is inlined in the output.
+"""
+
+from operator import OpSpec
+
+
+@struct
+class Point:
+    x: int
+    y: int
+
+
+@struct
+class Person:
+    name: str
+    age: int
+
+
+def _dump[T](obj: T) -> None:
+    print(f"{T.__name__}:")
+    for fname in unroll(T.__fields__):
+        # thanks to unroll fname is blue, so we can freely use to call `getattr`
+        fval = getattr(obj, fname)
+        print(f"    {fname} = {fval}")
+
+
+@blue.metafunc
+def dump(m_obj):
+    # this is just a convenience to automatically deduct the type from the argument
+    T = m_obj.static_type
+    return OpSpec(_dump[T])
+
+
+def main() -> None:
+    a = Point(1, 2)
+    b = Person("Guido", 21)
+    dump(a)
+    dump(b)
+```
+
+Output:
+```
+Point:
+    x = 1
+    y = 2
+Person:
+    name = Guido
+    age = 21
 ```
 
 ## 3_low_level — Low-level features (the `unsafe` module)

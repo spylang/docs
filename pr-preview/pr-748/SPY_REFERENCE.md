@@ -24,7 +24,7 @@ Modules which are compiled as a library (e.g. `spy build --target lib foo.spy` o
 The `main` function may be typed to return an `int` (`i32`). If so, the return value of the main function will be the return value of the program:
 
 ```py
-#retcode.spy
+# retcode.spy
 def main() -> int:
     return 123
 ```
@@ -40,7 +40,7 @@ $ echo $?
 If the `main` function accepts a list of strings as an argument, the SPy program will accept arguments from the command line, both when running in interpreted
 
 ```py
-#args.spy
+# args.spy
 def main(args: list[str]) -> None:
     print(args[1])
 ```
@@ -52,7 +52,7 @@ $ uv run spy args.spy 999
 As with CPython, args[0] is the name of the string passed to the uv runtime. This is the equivalent of CPython's `sys.argv`:
 
 ```py
-#argname.spy
+# argname.spy
 def main(argv: list[str]) -> None:
     print(argv[0])
 ```
@@ -72,13 +72,15 @@ Functions decorated with [@blue.generic](reference/spy_builtin_functions.md#blue
 ```python
 @blue.generic
 def add(T):
-    def impl(x:T, y: T) -> T:
+    def impl(x: T, y: T) -> T:
         return x + y
+
     return impl
+
 
 def main() -> None:
     print(add[i32](1, 2))
-    print(add[str]('hello ', 'world'))
+    print(add[str]("hello ", "world"))
 ```
 
 Like all functions marked `@blue`, the generic function is guaranteed to be executed at compile-time. We can see in the redshifted version of the above code that `add()` no longer appears, but the two specialized versions of it remain:
@@ -116,7 +118,9 @@ class MyList[T]:
     other_param_1: ...
     other_param_2: ...
 
+
 # ↑ is syntactic sugar for ↓
+
 
 @blue.generic
 def MyList(T):
@@ -137,6 +141,7 @@ class MyNamedList[T]:
     name: str
     data: list[T]
 
+
 def main() -> None:
     my_int_list = MyNamedList[i32]("profits", [])
     my_int_list.data.append(1_000_000)
@@ -155,8 +160,7 @@ The `__origin__` attribute of SPy objects carries information about the generic 
 @blue.generic
 def adder(T):
     @struct
-    class impl:
-         ...
+    class impl: ...
 
     return impl
 
@@ -175,6 +179,7 @@ The `__origin__` functions identically with the Generic Class syntax described a
 @struct
 class MyList[T]:
     inner: list[T]
+
 
 def main() -> None:
     assert MyList[i32].__origin__ is MyList
@@ -353,7 +358,7 @@ For a deeper explanation of the current state of SPy's coloring nomenclature, se
 
 ### __@struct__
 
-:   Used to create a struct from a class definition. See the [low level memory section on structs](llmem.md#stack-allocated-structs) for more details.
+:   Used to create a struct from a class definition. See the [low level memory section on structs](explanation/low-level-memory.md#stack-allocated-structs) for more details.
 
 ### __@blue__
 :   Declares that a function should be executed at [redshift time](https://antocuni.eu/2025/10/29/inside-spy-part-1-motivations-and-goals/#redshifting); that is, at the point when method and function lookups are resolved, and prior to compilation to C or WASM, if any.
@@ -384,41 +389,49 @@ def main() -> None:
 :   Functions decorated with `@blue.generic` are called using square brackets `[]` instead of parentheses `()`. Other than that, they are identical to other blue functions. While they may be used anywhere, the primary purposes is to allow the creation of functions that look like [PEP 695](https://peps.python.org/pep-0695/) functions with type parameters:
 
 ```python
-  @blue.generic
-  def add(T):
-      def impl(x:T, y: T) -> T:
-          return x + y
-      return impl
+@blue.generic
+def add(T):
+    def impl(x: T, y: T) -> T:
+        return x + y
 
-  def main() -> None:
-      print(add[i32](1, 2))
-      print(add[str]('hello ', 'world'))
+    return impl
+
+
+def main() -> None:
+    print(add[i32](1, 2))
+    print(add[str]("hello ", "world"))
 ```
 
 ### __@blue.metafunc__
 :   Unlike `blue.generic` functions, `metafunc`s accept one or more arguments, and return an [OpSpec]() appropriate to those arguments based on their static type.
 
 ```python
-  from operator import OpSpec
+from operator import OpSpec
 
-  @blue.metafunc
-  def myprint(m_x):
-      if m_x.static_type == int:
-          def myprint_int(x: int) -> None:
-              print(x)
-          return OpSpec(myprint_int)
 
-      if m_x.static_type == str:
-          def myprint_str(x: str) -> None:
-              print(x)
-          return OpSpec(myprint_str)
+@blue.metafunc
+def myprint(m_x):
+    if m_x.static_type == int:
 
-      raise TypeError("don't know how to print this")
+        def myprint_int(x: int) -> None:
+            print(x)
 
-  def main() -> None:
-      print(42)
-      myprint("hello")
-      myprint(5.2)  # raises TypeError
+        return OpSpec(myprint_int)
+
+    if m_x.static_type == str:
+
+        def myprint_str(x: str) -> None:
+            print(x)
+
+        return OpSpec(myprint_str)
+
+    raise TypeError("don't know how to print this")
+
+
+def main() -> None:
+    print(42)
+    myprint("hello")
+    myprint(5.2)  # raises TypeError
 ```
 
 ### __@force_inline__
@@ -428,12 +441,14 @@ def main() -> None:
 :   Only functions with a single return statement at the end of the function can be forced inline. Blue functions cannot be forced inline, nor can forced-inline statements be used recursively.
 
 ```py
-#inline_demo.spy
+# inline_demo.spy
 from __spy__ import force_inline
+
 
 @force_inline
 def inc(x: i32) -> i32:
     return x + 1
+
 
 def main() -> None:
     print(inc(1))
@@ -453,11 +468,13 @@ Types are first class objects in SPy - they can be passed, modified, printed etc
 SPy types have attributes that are not present on other objects for identifying the type by name, either for human-readability or identifying the functions origin. A brief example:
 
 ```py
-#a.spy
+# a.spy
+
 
 @struct
 class Foo[T]:
     pass
+
 
 def main() -> None:
     print("__name__     ", Foo[i32].__name__)
