@@ -716,6 +716,8 @@
       
         
       
+        
+      
     
     
     
@@ -806,6 +808,34 @@
     
   
     Generic Functions and Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../howto/inspect-compiler-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inspect the compiler output
   
 
     
@@ -2267,18 +2297,6 @@
 <td><code>False</code></td>
 </tr>
 <tr>
-<td><code>--full-fqn</code></td>
-<td>Show full FQNs in redshifted modules</td>
-<td>No</td>
-<td><code>False</code></td>
-</tr>
-<tr>
-<td><code>--full-ast</code></td>
-<td>Show full AST node types (e.g., LocalDirect, OuterCell)</td>
-<td>No</td>
-<td><code>False</code></td>
-</tr>
-<tr>
 <td><code>--linearize</code></td>
 <td>Apply linearize pass before dumping</td>
 <td>No</td>
@@ -2295,6 +2313,24 @@
 <td>How to include spyast.js in the HTML output</td>
 <td>No</td>
 <td><code>inline</code></td>
+</tr>
+<tr>
+<td><code>--pretty TEXT</code></td>
+<td>Comma-separated list of rules, e.g. --pretty=no-fqn,no-name. Use --pretty=help to list the rules</td>
+<td>No</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>-P, --pretty-level TEXT</code></td>
+<td>Pretty level: a number or <code>all</code>. -P0 is the most raw output, -Pall is the default. Use --pretty=help to list the levels</td>
+<td>No</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>--full-fqn</code></td>
+<td>Show full FQNs. Same as --pretty=no-fqn</td>
+<td>No</td>
+<td><code>False</code></td>
 </tr>
 <tr>
 <td><code>--pdb</code></td>
@@ -2458,19 +2494,31 @@
 <td><code>--format, -f [ast|spy|html]</code></td>
 <td>Output format (ast, spy [source], or html)</td>
 <td>No</td>
-<td><code>ast</code></td>
-</tr>
-<tr>
-<td><code>--full-ast</code></td>
-<td>Show full AST node types (e.g., LocalDirect, OuterCell)</td>
-<td>No</td>
-<td><code>False</code></td>
+<td><code>spy</code></td>
 </tr>
 <tr>
 <td><code>--spyast-js [cdn|inline]</code></td>
 <td>How to include spyast.js in the HTML output</td>
 <td>No</td>
 <td><code>inline</code></td>
+</tr>
+<tr>
+<td><code>--pretty TEXT</code></td>
+<td>Comma-separated list of rules, e.g. --pretty=no-fqn,no-name. Use --pretty=help to list the rules</td>
+<td>No</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>-P, --pretty-level TEXT</code></td>
+<td>Pretty level: a number or <code>all</code>. -P0 is the most raw output, -Pall is the default. Use --pretty=help to list the levels</td>
+<td>No</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>--full-fqn</code></td>
+<td>Show full FQNs. Same as --pretty=no-fqn</td>
+<td>No</td>
+<td><code>False</code></td>
 </tr>
 <tr>
 <td><code>--pdb</code></td>
