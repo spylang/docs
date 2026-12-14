@@ -716,6 +716,8 @@
       
         
       
+        
+      
     
     
     
@@ -806,6 +808,34 @@
     
   
     Generic Functions and Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../howto/inspect-compiler-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inspect the compiler output
   
 
     
@@ -1671,9 +1701,13 @@ human-readable dump of the result:</p>
 <div class="language-console highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">$ </span>spy<span class="w"> </span>pyparse<span class="w"> </span>examples/hello.spy
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">$ </span>spy<span class="w"> </span>parse<span class="w"> </span>examples/hello.spy
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">$ </span>spy<span class="w"> </span>scopes<span class="w"> </span>examples/hello.spy
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">$ </span>spy<span class="w"> </span>redshift<span class="w"> </span>examples/hello.spy
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">$ </span>spy<span class="w"> </span>build<span class="w"> </span>--no-compile<span class="w"> </span>examples/hello.spy
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">$ </span>spy<span class="w"> </span>astcompile<span class="w"> </span>examples/hello.spy
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">$ </span>spy<span class="w"> </span>redshift<span class="w"> </span>examples/hello.spy
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">$ </span>spy<span class="w"> </span>build<span class="w"> </span>--no-compile<span class="w"> </span>examples/hello.spy
 </span></code></pre></div>
+<p>By default, <code>spy redshift</code> shows pretty-printed output which hides some details for
+better readability.  To see more lower-level details, see <a href="../../howto/inspect-compiler-output/">Inspect the compiler
+output</a>.</p>
 <h2 id="the-role-of-wasm-and-libspy">The role of WASM and <code>libspy</code><a class="headerlink" href="#the-role-of-wasm-and-libspy" title="Permanent link">&para;</a></h2>
 <p>WASM is a compilation target (WASI or Emscripten), but it is also a building
 block of the interpreter. The interpreter is written in Python and runs on top
