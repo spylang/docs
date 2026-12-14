@@ -1230,6 +1230,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#decimal-rounding-roundx-ndigits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decimal rounding round(x, ndigits)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1553,6 +1564,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#decimal-rounding-roundx-ndigits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decimal rounding round(x, ndigits)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1590,7 +1612,7 @@ of numbers. E.g.:</p>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>True
 </span></code></pre></div>
 <p>In SPy, they are equal if their <code>.start</code>, <code>.stop</code> and <code>.step</code> fields are equal.</p>
-<p>This is a design decision to avoid weird suprises when using <code>range</code> objects in blue
+<p>This is a design decision to avoid weird surprises when using <code>range</code> objects in blue
 functions.  Blue functions are memoized: if we pass two objects which compare equal but
 have visible differences, you could get unexpected results.  For example:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@blue</span>
@@ -1607,6 +1629,14 @@ return the cached result and it would print <code>5 5</code>, which is arguably 
 <p>Note that this problem already exists in CPython if you use e.g. <code>range</code> as a dict
 key. This peculiar behavior of <code>range.__eq__</code> probably dates back to the
 Python2-to-Python3 transition.</p>
+<h2 id="decimal-rounding-roundx-ndigits">Decimal rounding <code>round(x, ndigits)</code><a class="headerlink" href="#decimal-rounding-roundx-ndigits" title="Permanent link">&para;</a></h2>
+<p>When rounding floats with <code>ndigits</code>, CPython rounds the exact value of <code>x</code>, whereas SPy
+scales <code>x</code> by <code>10**ndigits</code>, rounds to the nearest integer, and scales back. The
+multiplication can introduce an additional rounding error. For example,
+<code>round(2.675, 2)</code> returns <code>2.67</code> in CPython because <code>2.675</code> is actually represented
+as <code>2.67499999999999982...</code>. In SPy, the multiplication by 100 produces exactly
+<code>267.5</code>, which is rounded to 268, giving <code>2.68</code>.</p>
+<p>This is only a temporary difference, kept for simplicity. We will revisit it later.</p>
 
 
 
