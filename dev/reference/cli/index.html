@@ -1268,6 +1268,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inspect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#astcompile" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1831,6 +1842,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inspect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#astcompile" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1977,6 +1999,10 @@
 <tr>
 <td><code>colorize</code></td>
 <td>Output the redshifted code or AST with...</td>
+</tr>
+<tr>
+<td><code>inspect</code></td>
+<td>Interactively explore a SPy program and...</td>
 </tr>
 <tr>
 <td><code>astcompile</code></td>
@@ -2458,10 +2484,10 @@
 </tr>
 </tbody>
 </table>
-<h3 id="astcompile">astcompile<a class="headerlink" href="#astcompile" title="Permanent link">&para;</a></h3>
-<p>Dump the astcompiled SPy AST</p>
+<h3 id="inspect">inspect<a class="headerlink" href="#inspect" title="Permanent link">&para;</a></h3>
+<p>Interactively explore a SPy program and its compilation stages</p>
 <h4 id="usage_5">Usage<a class="headerlink" href="#usage_5" title="Permanent link">&para;</a></h4>
-<p><code>spy astcompile [OPTIONS] FILENAME</code></p>
+<p><code>spy inspect [OPTIONS] FILENAME</code></p>
 <h4 id="arguments_5">Arguments<a class="headerlink" href="#arguments_5" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -2480,6 +2506,46 @@
 </tbody>
 </table>
 <h4 id="options_5">Options<a class="headerlink" href="#options_5" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Required</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--show-keys</code></td>
+<td>Show the keys which you press, e.g. in a video</td>
+<td>No</td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="astcompile">astcompile<a class="headerlink" href="#astcompile" title="Permanent link">&para;</a></h3>
+<p>Dump the astcompiled SPy AST</p>
+<h4 id="usage_6">Usage<a class="headerlink" href="#usage_6" title="Permanent link">&para;</a></h4>
+<p><code>spy astcompile [OPTIONS] FILENAME</code></p>
+<h4 id="arguments_6">Arguments<a class="headerlink" href="#arguments_6" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FILENAME</code></td>
+<td>File to operate on</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h4 id="options_6">Options<a class="headerlink" href="#options_6" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -2560,9 +2626,9 @@
 </table>
 <h3 id="parse">parse<a class="headerlink" href="#parse" title="Permanent link">&para;</a></h3>
 <p>Dump the SPy AST</p>
-<h4 id="usage_6">Usage<a class="headerlink" href="#usage_6" title="Permanent link">&para;</a></h4>
+<h4 id="usage_7">Usage<a class="headerlink" href="#usage_7" title="Permanent link">&para;</a></h4>
 <p><code>spy parse [OPTIONS] FILENAME</code></p>
-<h4 id="arguments_6">Arguments<a class="headerlink" href="#arguments_6" title="Permanent link">&para;</a></h4>
+<h4 id="arguments_7">Arguments<a class="headerlink" href="#arguments_7" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -2579,7 +2645,7 @@
 </tr>
 </tbody>
 </table>
-<h4 id="options_6">Options<a class="headerlink" href="#options_6" title="Permanent link">&para;</a></h4>
+<h4 id="options_7">Options<a class="headerlink" href="#options_7" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -2642,31 +2708,8 @@
 </table>
 <h3 id="pyparse">pyparse<a class="headerlink" href="#pyparse" title="Permanent link">&para;</a></h3>
 <p>Dump the Python AST</p>
-<h4 id="usage_7">Usage<a class="headerlink" href="#usage_7" title="Permanent link">&para;</a></h4>
-<p><code>spy pyparse [OPTIONS] FILENAME</code></p>
-<h4 id="arguments_7">Arguments<a class="headerlink" href="#arguments_7" title="Permanent link">&para;</a></h4>
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Description</th>
-<th>Required</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>FILENAME</code></td>
-<td>File to operate on</td>
-<td>Yes</td>
-</tr>
-</tbody>
-</table>
-<h4 id="options_7">Options<a class="headerlink" href="#options_7" title="Permanent link">&para;</a></h4>
-<p><em>No options available</em></p>
-<h3 id="imports">imports<a class="headerlink" href="#imports" title="Permanent link">&para;</a></h3>
-<p>Dump the (recursive) list of imports</p>
 <h4 id="usage_8">Usage<a class="headerlink" href="#usage_8" title="Permanent link">&para;</a></h4>
-<p><code>spy imports [OPTIONS] FILENAME</code></p>
+<p><code>spy pyparse [OPTIONS] FILENAME</code></p>
 <h4 id="arguments_8">Arguments<a class="headerlink" href="#arguments_8" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -2685,58 +2728,11 @@
 </tbody>
 </table>
 <h4 id="options_8">Options<a class="headerlink" href="#options_8" title="Permanent link">&para;</a></h4>
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Description</th>
-<th>Required</th>
-<th>Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>--pdb</code></td>
-<td>Enter interp-level debugger in case of error</td>
-<td>No</td>
-<td><code>False</code></td>
-</tr>
-<tr>
-<td><code>--spdb</code></td>
-<td>Enter app-level debugger in case of error</td>
-<td>No</td>
-<td><code>False</code></td>
-</tr>
-<tr>
-<td><code>-E, --error-mode [eager|lazy|warn]</code></td>
-<td>Handling strategy for static errors</td>
-<td>No</td>
-<td><code>eager</code></td>
-</tr>
-<tr>
-<td><code>--no-spyc</code></td>
-<td>Disable loading/saving of .spyc cache files</td>
-<td>No</td>
-<td><code>False</code></td>
-</tr>
-<tr>
-<td><code>--extra-vm-module TEXT</code></td>
-<td>Path to an out-of-tree builtin module to load (additive with spy.toml)</td>
-<td>No</td>
-<td>-</td>
-</tr>
-<tr>
-<td><code>--no-spy-toml</code></td>
-<td>Ignore spy.toml project manifest</td>
-<td>No</td>
-<td><code>False</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="scopes">scopes<a class="headerlink" href="#scopes" title="Permanent link">&para;</a></h3>
-<p>Dump the lexical scopes and frame infos</p>
+<p><em>No options available</em></p>
+<h3 id="imports">imports<a class="headerlink" href="#imports" title="Permanent link">&para;</a></h3>
+<p>Dump the (recursive) list of imports</p>
 <h4 id="usage_9">Usage<a class="headerlink" href="#usage_9" title="Permanent link">&para;</a></h4>
-<p><code>spy scopes [OPTIONS] FILENAME</code></p>
+<p><code>spy imports [OPTIONS] FILENAME</code></p>
 <h4 id="arguments_9">Arguments<a class="headerlink" href="#arguments_9" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -2803,11 +2799,81 @@
 </tr>
 </tbody>
 </table>
+<h3 id="scopes">scopes<a class="headerlink" href="#scopes" title="Permanent link">&para;</a></h3>
+<p>Dump the lexical scopes and frame infos</p>
+<h4 id="usage_10">Usage<a class="headerlink" href="#usage_10" title="Permanent link">&para;</a></h4>
+<p><code>spy scopes [OPTIONS] FILENAME</code></p>
+<h4 id="arguments_10">Arguments<a class="headerlink" href="#arguments_10" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FILENAME</code></td>
+<td>File to operate on</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h4 id="options_10">Options<a class="headerlink" href="#options_10" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Required</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--pdb</code></td>
+<td>Enter interp-level debugger in case of error</td>
+<td>No</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>--spdb</code></td>
+<td>Enter app-level debugger in case of error</td>
+<td>No</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>-E, --error-mode [eager|lazy|warn]</code></td>
+<td>Handling strategy for static errors</td>
+<td>No</td>
+<td><code>eager</code></td>
+</tr>
+<tr>
+<td><code>--no-spyc</code></td>
+<td>Disable loading/saving of .spyc cache files</td>
+<td>No</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>--extra-vm-module TEXT</code></td>
+<td>Path to an out-of-tree builtin module to load (additive with spy.toml)</td>
+<td>No</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>--no-spy-toml</code></td>
+<td>Ignore spy.toml project manifest</td>
+<td>No</td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
 <h3 id="cleanup">cleanup<a class="headerlink" href="#cleanup" title="Permanent link">&para;</a></h3>
 <p>Remove .spyc cache files</p>
-<h4 id="usage_10">Usage<a class="headerlink" href="#usage_10" title="Permanent link">&para;</a></h4>
+<h4 id="usage_11">Usage<a class="headerlink" href="#usage_11" title="Permanent link">&para;</a></h4>
 <p><code>spy cleanup [OPTIONS] [PATH]</code></p>
-<h4 id="arguments_10">Arguments<a class="headerlink" href="#arguments_10" title="Permanent link">&para;</a></h4>
+<h4 id="arguments_11">Arguments<a class="headerlink" href="#arguments_11" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -2824,13 +2890,13 @@
 </tr>
 </tbody>
 </table>
-<h4 id="options_10">Options<a class="headerlink" href="#options_10" title="Permanent link">&para;</a></h4>
+<h4 id="options_11">Options<a class="headerlink" href="#options_11" title="Permanent link">&para;</a></h4>
 <p><em>No options available</em></p>
 <h3 id="format">format<a class="headerlink" href="#format" title="Permanent link">&para;</a></h3>
 <p>Format SPy file</p>
-<h4 id="usage_11">Usage<a class="headerlink" href="#usage_11" title="Permanent link">&para;</a></h4>
+<h4 id="usage_12">Usage<a class="headerlink" href="#usage_12" title="Permanent link">&para;</a></h4>
 <p><code>spy format [OPTIONS] FILENAME</code></p>
-<h4 id="arguments_11">Arguments<a class="headerlink" href="#arguments_11" title="Permanent link">&para;</a></h4>
+<h4 id="arguments_12">Arguments<a class="headerlink" href="#arguments_12" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -2847,22 +2913,22 @@
 </tr>
 </tbody>
 </table>
-<h4 id="options_11">Options<a class="headerlink" href="#options_11" title="Permanent link">&para;</a></h4>
+<h4 id="options_12">Options<a class="headerlink" href="#options_12" title="Permanent link">&para;</a></h4>
 <p><em>No options available</em></p>
 <h3 id="self">self<a class="headerlink" href="#self" title="Permanent link">&para;</a></h3>
 <p>Manage the spy installation itself (shell completion)</p>
-<h4 id="usage_12">Usage<a class="headerlink" href="#usage_12" title="Permanent link">&para;</a></h4>
+<h4 id="usage_13">Usage<a class="headerlink" href="#usage_13" title="Permanent link">&para;</a></h4>
 <p><code>spy self [OPTIONS] COMMAND [ARGS]...</code></p>
-<h4 id="arguments_12">Arguments<a class="headerlink" href="#arguments_12" title="Permanent link">&para;</a></h4>
+<h4 id="arguments_13">Arguments<a class="headerlink" href="#arguments_13" title="Permanent link">&para;</a></h4>
 <p><em>No arguments available</em></p>
-<h4 id="options_12">Options<a class="headerlink" href="#options_12" title="Permanent link">&para;</a></h4>
+<h4 id="options_13">Options<a class="headerlink" href="#options_13" title="Permanent link">&para;</a></h4>
 <p><em>No options available</em></p>
 <h4 id="subcommands_1">Subcommands<a class="headerlink" href="#subcommands_1" title="Permanent link">&para;</a></h4>
 <h5 id="completion">completion<a class="headerlink" href="#completion" title="Permanent link">&para;</a></h5>
 <p>Set up shell tab completion for the spy command</p>
-<h6 id="usage_13">Usage<a class="headerlink" href="#usage_13" title="Permanent link">&para;</a></h6>
+<h6 id="usage_14">Usage<a class="headerlink" href="#usage_14" title="Permanent link">&para;</a></h6>
 <p><code>spy self completion [OPTIONS] [ACTION]:[show|install]</code></p>
-<h6 id="arguments_13">Arguments<a class="headerlink" href="#arguments_13" title="Permanent link">&para;</a></h6>
+<h6 id="arguments_14">Arguments<a class="headerlink" href="#arguments_14" title="Permanent link">&para;</a></h6>
 <table>
 <thead>
 <tr>
@@ -2879,7 +2945,7 @@
 </tr>
 </tbody>
 </table>
-<h6 id="options_13">Options<a class="headerlink" href="#options_13" title="Permanent link">&para;</a></h6>
+<h6 id="options_14">Options<a class="headerlink" href="#options_14" title="Permanent link">&para;</a></h6>
 <table>
 <thead>
 <tr>
